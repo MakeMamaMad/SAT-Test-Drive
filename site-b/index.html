@@ -1,1 +1,521 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffce22"><meta name="description" content="Демонстрационная концепция подбора прицепной техники САТ по типу груза, массе и объёму с объяснениями и первоисточниками."><title>САТ — подбор техники под груз | Концепция B</title><style>
+:root{--ink:#1f2421;--deep:#20231f;--yellow:#ffcc1a;--butter:#fff0aa;--off:#f8f8f4;--line:#e4e5e0;--muted:#757a72;--white:#fff;--max:1200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,Manrope,system-ui,Arial,sans-serif;background:#fff}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #aa8500;outline-offset:3px}
+input,select{accent-color:#e4ac00}
+.container{width:min(calc(100% - 64px),var(--max));margin:auto}
+.disclaimer{display:flex;align-items:center;justify-content:center;gap:14px;padding:7px 3%;background:#272c26;color:#b9c0b7;font-size:11px;text-align:center}
+.disclaimer strong{background:var(--yellow);padding:3px 7px;color:var(--ink);white-space:nowrap;letter-spacing:.1em}
+.disclaimer a{color:var(--yellow);font-weight:750}
+.top-nav{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:35px;padding:0 3%;background:white;position:sticky;z-index:90;top:0}
+.identity{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.identity-logo{font-size:30px;font-weight:950;letter-spacing:-.09em}
+.identity-logo span{color:#eab400;margin-left:4px;font-size:22px}
+.identity-text{font-size:11px;font-weight:900;letter-spacing:.06em;line-height:1.2}
+.identity-text small{display:block;color:#a1a39c;letter-spacing:.12em;font-size:9px;margin-top:3px}
+.menu-desktop{display:flex;align-items:center;gap:25px;margin-left:auto}
+.menu-desktop a{font-size:13px;font-weight:750}
+.menu-desktop a:hover{color:#9e7a00}
+.nav-action{display:flex;align-items:center;gap:24px;padding:13px 15px;background:var(--yellow);white-space:nowrap;font-size:13px;font-weight:850}
+.hamb{display:none;border:0;background:#f2f2eb;width:44px;height:44px;font-size:22px}
+.menu-mobile{z-index:88;position:fixed;top:109px;left:0;right:0;background:#fff;box-shadow:0 14px 20px #0001;padding:20px;display:grid;gap:13px}
+.menu-mobile[hidden]{display:none}
+.menu-mobile a{font-weight:850;border-bottom:1px solid var(--line);padding-bottom:10px}
+.intro{background:var(--yellow);overflow:hidden}
+.intro>.container{display:grid;grid-template-columns:52% 48%;min-height:585px;align-items:center;gap:30px}
+.intro-copy{padding:80px 0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:950;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:'';background:var(--ink);width:25px;height:3px}
+.intro h1,h1,h2,h3,h4,p{margin-top:0}
+.intro h1{font-size:clamp(42px,5.6vw,78px);letter-spacing:-.075em;line-height:1.04;font-weight:950;margin:30px 0 25px}
+.intro h1 em{font-style:normal;background:var(--ink);color:var(--yellow);padding:2px 12px 7px;box-decoration-break:clone}
+.intro p{font-size:18px;max-width:570px;line-height:1.65}
+.intro-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:33px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:50px;padding:13px 20px;border:1px solid transparent;font-size:14px;font-weight:900;transition:transform .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:white}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-white{background:white;border-color:#e1e3da}
+.btn-outline{background:transparent;border-color:var(--ink)}
+.intro-small{font-size:13px;font-weight:850;border-bottom:2px solid #292a22;padding-bottom:5px}
+.intro-board{height:430px;position:relative;display:flex;justify-content:center;align-items:center}
+.board{position:absolute;background:var(--white);width:100%;height:315px;transform:rotate(-5deg);box-shadow:19px 21px 0 #262a24;top:60px;left:10px;overflow:hidden}
+.board:before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,#eaece5 1px,transparent 1px),linear-gradient(to bottom,#eaece5 1px,transparent 1px);background-size:25px 25px;opacity:.85}
+.board-icon{position:absolute;top:24px;left:25px;background:var(--yellow);border:1px solid var(--ink);padding:7px 10px;font-size:10px;font-weight:850;letter-spacing:.07em}
+.board-diagram{position:absolute;width:85%;height:65%;top:20%;left:10%;display:flex;align-items:center}
+.board-diagram svg{width:100%;height:100%;filter:drop-shadow(0 10px 12px #0002)}
+.board-footer{position:absolute;bottom:15px;left:25px;right:25px;display:flex;justify-content:space-between;font-size:10px;font-weight:850}
+.board-plate{position:absolute;top:2%;right:2%;z-index:2;padding:12px 16px;background:var(--ink);color:white;font-size:11px;transform:rotate(7deg)}
+.board-plate strong{font-size:24px;display:block;color:var(--yellow)}
+.section{padding:96px 0}
+.section.off{background:var(--off)}
+.overline{font-size:11px;letter-spacing:.16em;font-weight:900;text-transform:uppercase;color:#9b8500;display:block;margin-bottom:15px}
+h2{font-size:clamp(32px,3.8vw,52px);line-height:1.1;letter-spacing:-.059em;font-weight:920}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.04em;font-weight:850}
+h4{font-size:12px;text-transform:uppercase;letter-spacing:.13em}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:35px}
+.section-head h2{margin-bottom:0}
+.sub{color:var(--muted);max-width:620px;font-size:16px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.process-card{padding:34px;background:white;border:1px solid var(--line);min-height:250px;display:flex;flex-direction:column}
+.process-card strong{font-size:50px;color:#d4a600;letter-spacing:-.08em}
+.process-card h3{margin-top:auto;margin-bottom:8px}
+.process-card p{color:var(--muted);font-size:13px;margin:0}
+.quick-browse{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.browse-card{padding:23px;background:#fff;border:1px solid var(--line);min-height:260px;display:flex;flex-direction:column}
+.browse-card .browse-art{height:100px;margin:10px 0;display:flex;align-items:center}
+.browse-card svg{height:120px;width:100%}
+.browse-card h3{font-size:21px;margin:8px 0}
+.browse-card p{font-size:12px;color:var(--muted);margin:0 0 13px}
+.browse-card a{font-size:12px;font-weight:850;margin-top:auto;text-decoration:underline;text-decoration-color:#c5a000;text-decoration-thickness:2px}
+.method{background:var(--deep);color:#fff}
+.method .overline{color:#e3c100}
+.method h2{color:#fff}
+.method .sub{color:#bec6b9}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.method-points{display:grid;gap:23px}
+.method-point{display:flex;gap:20px;border-top:1px solid #ffffff2a;padding-top:20px}
+.method-point span{font-size:24px;color:var(--yellow);font-weight:900}
+.method-point h3{font-size:20px;margin-bottom:7px}
+.method-point p{color:#bdc2b9;font-size:13px;margin:0}
+.text-link{font-weight:850;border-bottom:2px solid #cfaf00;padding-bottom:5px}
+.dark-link{color:var(--yellow)}
+.callout{background:var(--yellow);padding:50px;display:flex;justify-content:space-between;align-items:center;gap:35px}
+.callout h2{font-size:clamp(27px,3vw,42px);margin-bottom:7px}
+.callout p{max-width:560px}
+.page-head{background:var(--off);padding:57px 0}
+.page-head h1{font-size:clamp(37px,5vw,63px);letter-spacing:-.075em;line-height:1.07;font-weight:950;margin:16px 0}
+.page-head p{color:#75776e;max-width:680px}
+.crumbs{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8f9189}
+.crumbs a{text-decoration:underline}
+.wizard-grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:35px;align-items:start}
+.wizard-sidebar{background:var(--deep);color:white;padding:28px;position:sticky;top:110px}
+.sidebar-top{font-size:11px;letter-spacing:.16em;font-weight:850;color:#bac1b8}
+.step-list{display:grid;gap:15px;margin-top:30px}
+.step-item{display:flex;gap:12px;align-items:center;opacity:.56}
+.step-item.is-active,.step-item.is-done{opacity:1}
+.step-index{display:grid;place-items:center;background:#394039;width:35px;height:35px;flex-shrink:0;font-size:13px;font-weight:900}
+.step-item.is-active .step-index{background:var(--yellow);color:#252923}
+.step-item.is-done .step-index{background:#e8e8df;color:#252923}
+.step-item span:last-child{font-size:13px;font-weight:850}
+.sidebar-note{font-size:12px;color:#c1c6be;border-top:1px solid #ffffff25;margin-top:32px;padding-top:20px;line-height:1.8}
+.wizard-main{border:1px solid var(--line);padding:35px 36px 29px;min-height:460px}
+.wizard-progress{height:5px;background:#efefea;margin-bottom:29px}
+.wizard-progress span{display:block;background:var(--yellow);height:5px;transition:width .25s}
+.wizard-main h2{font-size:clamp(28px,3vw,38px)}
+.wizard-main .sub{font-size:14px}
+.cargo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:30px 0}
+.cargo-choice{border:1px solid #dfe1d9;background:white;text-align:left;padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.cargo-choice:hover{border-color:#b9a00e}
+.cargo-choice.selected{border:2px solid #242722;background:#fff3b3;padding:19px}
+.cargo-icon{font-size:36px;font-weight:500;line-height:1}
+.cargo-choice b{font-size:14px}
+.wizard-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:25px;flex-wrap:wrap}
+.wizard-error{background:#fff0ed;border-left:3px solid #aa3b26;padding:12px;font-size:13px;color:#792918}
+.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0}
+.form-field label{display:block;font-size:12px;font-weight:850;margin-bottom:8px}
+.form-field input,.form-field select{border:1px solid #d5d7cf;background:white;width:100%;height:55px;padding:12px 15px;border-radius:0;color:#282b27}
+.form-field small{display:block;color:#888c83;font-size:11px;margin-top:8px}
+.hint{background:#f9f8ef;border-left:3px solid var(--yellow);padding:19px;font-size:13px;line-height:1.75;color:#686a61;margin-top:25px}
+.switch-choice{border:1px solid var(--line);padding:17px;margin:14px 0;display:flex;gap:14px;cursor:pointer}
+.switch-choice input{width:18px}
+.result-summary{background:var(--yellow);padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:27px}
+.result-summary h2{font-size:30px;margin:0}
+.result-summary p{margin:7px 0 0;font-size:13px}
+.result-number{font-size:56px;font-weight:950;line-height:1}
+.result-list{display:grid;gap:16px}
+.result-card{background:white;border:1px solid var(--line);padding:25px;display:grid;grid-template-columns:180px 1fr;gap:24px}
+.result-card.suppressed{opacity:.83;background:#f7f7f3}
+.result-card .result-art{display:flex;align-items:center;min-height:130px}
+.result-card svg{width:100%}
+.result-card h3{margin:4px 0 6px}
+.result-status{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#ffed90;padding:5px 8px;display:inline-block}
+.result-status.excluded{background:#ecece8;color:#696c65}
+.result-reasons{list-style:none;padding:0;margin:13px 0}
+.result-reasons li{font-size:12px;padding:6px 0;border-bottom:1px solid var(--line);color:#696e65}
+.result-reasons li:before{content:'·';color:#b88a00;font-size:22px;vertical-align:-2px;margin-right:8px}
+.result-links{display:flex;gap:20px;flex-wrap:wrap}
+.result-links a{font-size:12px;font-weight:850;text-decoration:underline;text-decoration-color:#d5b600;text-decoration-thickness:2px}
+.all-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.model-card{border:1px solid var(--line);background:white;display:flex;flex-direction:column}
+.model-graphic{height:182px;background:#f5f6f1;display:flex;align-items:center;padding:10px;position:relative}
+.model-graphic svg{width:100%}
+.model-details{padding:22px;display:flex;flex-direction:column;flex:1}
+.model-details small{color:#7a7c74;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.model-details h3{margin:9px 0}
+.model-details p{color:var(--muted);font-size:13px;min-height:42px}
+.model-specs{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin:10px 0 20px}
+.model-specs div{flex:1}
+.model-specs label{display:block;color:#aaa;font-size:10px}
+.model-specs b{font-size:13px}
+.model-details .text-link{margin-top:auto;align-self:start}
+.filter-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:25px}
+.filter-row input{border:1px solid var(--line);padding:13px;flex:1;min-width:190px}
+.filter-row select{border:1px solid var(--line);padding:13px;min-width:190px;background:white}
+.model-view{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.model-large{background:var(--off);min-height:340px;display:flex;align-items:center;padding:20px}
+.model-large svg{width:100%}
+.model-copy h1{font-size:clamp(34px,4vw,55px);line-height:1.1;letter-spacing:-.06em}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table td{border-bottom:1px solid var(--line);padding:14px 10px}
+.spec-table td:first-child{color:#777e74;width:48%}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info-tile{background:var(--off);padding:30px}
+.info-tile span{font-size:40px;font-weight:900;color:#b68e00}
+.info-tile h3{margin:10px 0}
+.info-tile p{color:var(--muted);font-size:14px}
+.contact-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-data{background:var(--off);padding:35px}
+.contact-data>a{display:block;font-size:clamp(19px,2.4vw,30px);letter-spacing:-.03em;font-weight:850;margin:10px 0}
+.contact-card{background:var(--yellow);padding:35px;min-height:310px;display:flex;flex-direction:column;justify-content:center}
+.contact-card h3{font-size:35px}
+.contact-card p{font-size:16px}
+.note{font-size:12px;color:#72796e;border-left:3px solid var(--yellow);padding:14px 17px;background:#f8f8f3;margin:20px 0}
+.empty{padding:45px;text-align:center;background:var(--off)}
+.footer{background:#222823;color:#f5f5ec;padding-top:65px}
+.foot-inner{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.15fr;gap:40px;padding-bottom:55px}
+.footer-identity .identity-logo{font-size:47px}
+.footer h4{color:var(--yellow)}
+.footer p,.footer small{color:#a7afa3;font-size:13px;line-height:1.8}
+.footer a:not(.identity){display:block;font-size:13px;margin:8px 0;color:#ecf0e9}
+.footer .bigphone{font-size:18px!important;font-weight:850}
+.footer-base{border-top:1px solid #ffffff25;display:flex;justify-content:space-between;gap:20px;padding:17px 0;color:#a7afa3;font-size:10px}
+.long-copy{font-size:19px;line-height:1.8;max-width:780px}
+.source{text-decoration:underline;text-decoration-color:#d1ac00;text-decoration-thickness:2px;font-weight:850}
+.no-data{color:#858a82;font-style:italic}
+.measure{background:var(--yellow);display:inline-block;padding:8px 14px;font-weight:900}
+
+@media(max-width:1050px){.menu-desktop{gap:12px}
+.identity-text{display:none}
+.intro-board{height:350px}
+.board{height:280px}
+.wizard-grid{grid-template-columns:260px minmax(0,1fr)}
+.cargo-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){.menu-desktop{display:none}
+.hamb{display:block;margin-left:auto}
+.identity-text{display:block}
+.intro>.container{grid-template-columns:1fr 1fr}
+.intro h1{font-size:49px}
+.intro p{font-size:15px}
+.board{height:255px}
+.process,.all-cards,.info-grid,.quick-browse{grid-template-columns:repeat(2,1fr)}
+.foot-inner{grid-template-columns:repeat(2,1fr)}
+.method-grid{gap:25px}
+.wizard-grid{grid-template-columns:1fr}
+.wizard-sidebar{position:relative;top:0;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.step-list{display:flex;gap:10px;margin:0}
+.step-item span:last-child{display:none}
+.sidebar-note{display:none}
+.contact-cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){.container{width:calc(100% - 32px)}
+.disclaimer{font-size:10px;gap:6px;flex-wrap:wrap}
+.top-nav{height:68px;padding:0 16px}
+.menu-mobile{top:100px}
+.identity-logo{font-size:27px}
+.identity-text{font-size:9px}
+.identity-text small{font-size:8px}
+.nav-action{display:none}
+.intro>.container{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.intro-copy{padding:53px 0 10px}
+.intro h1{font-size:clamp(44px,11vw,62px)}
+.intro-board{height:270px}
+.board{top:20px;left:4%;width:92%;height:220px}
+.board-plate{right:7%;top:-5%;padding:7px}
+.board-plate strong{font-size:16px}
+.section{padding:65px 0}
+.section-head{align-items:start;flex-direction:column}
+.process,.quick-browse,.all-cards,.info-grid{grid-template-columns:1fr}
+.process-card{min-height:185px}
+.method-grid{grid-template-columns:1fr}
+.callout{padding:27px;align-items:start;flex-direction:column}
+.page-head{padding:40px 0}
+.page-head h1{font-size:43px}
+.wizard-main{padding:23px 18px}
+.wizard-sidebar{padding:16px}
+.cargo-grid{gap:9px}
+.cargo-choice{min-height:123px;padding:14px}
+.cargo-choice.selected{padding:13px}
+.form-pair{grid-template-columns:1fr}
+.result-card{grid-template-columns:1fr;gap:10px}
+.result-card .result-art{min-height:100px;max-height:150px}
+.result-card svg{max-height:150px}
+.result-summary{padding:18px}
+.result-summary h2{font-size:25px}
+.result-number{font-size:40px}
+.model-view{grid-template-columns:1fr}
+.model-large{min-height:230px}
+.contact-data,.contact-card{padding:23px}
+.foot-inner{grid-template-columns:1fr 1fr;gap:25px}
+.footer-base{flex-direction:column}
+.model-specs b{font-size:12px}
+.info-grid{gap:10px}
+}
+@media(max-width:390px){.identity-text{display:none}
+.cargo-grid{grid-template-columns:1fr 1fr}
+.cargo-choice{min-height:115px}
+.foot-inner{grid-template-columns:1fr}
+}
+
+
+</style></head>
+<body>
+ <div class="disclaimer"><strong>КОНЦЕПЦИЯ · B</strong><span>Интерактивная демонстрация по открытым данным САТ. Не официальный инструмент завода.</span><a target="_blank" rel="noopener" href="https://www.satpricep.by/">Официальный сайт ↗</a></div>
+ <header class="top-nav"><a href="#/" class="identity"><span class="identity-logo">САТ<span>▸</span></span><span class="identity-text">СПЕЦАВТОТЕХНИКА <small>ПОДБОР ПОД ЗАДАЧУ</small></span></a><nav class="menu-desktop" aria-label="Разделы сайта"><a href="#/selection">Подбор</a><a href="#/catalog">Каталог</a><a href="#/factory">Завод</a><a href="#/service">Сервис</a><a href="#/finance">Лизинг</a><a href="#/contacts">Контакты</a></nav><a class="nav-action" href="#/selection">Начать подбор <span>↗</span></a><button type="button" class="hamb" id="hamb" aria-controls="menuMobile" aria-expanded="false" aria-label="Открыть меню">☰</button></header>
+ <nav class="menu-mobile" id="menuMobile" hidden><a href="#/selection">Подобрать технику</a><a href="#/catalog">Каталог моделей</a><a href="#/factory">О заводе</a><a href="#/service">Сервис</a><a href="#/finance">Лизинг</a><a href="#/contacts">Контакты</a></nav>
+ <main id="app" tabindex="-1" aria-live="polite"></main>
+ <footer class="footer"><div class="container foot-inner"><div><a class="identity footer-identity" href="#/"><span class="identity-logo">САТ<span>▸</span></span></a><p>Инженерный подход к выбору<br>прицепной техники.</p><small>Демо-проект · данные satpricep.by</small></div><div><h4>Разделы</h4><a href="#/selection">Подбор</a><a href="#/catalog">Каталог</a><a href="#/factory">Завод</a><a href="#/service">Сервис</a></div><div><h4>Информация</h4><a href="#/finance">Финансирование</a><a href="#/contacts">Контакты</a><a href="https://www.satpricep.by/catalog/" target="_blank" rel="noopener">Все модели ↗</a><a href="https://www.satpricep.by/" target="_blank" rel="noopener">Первоисточник ↗</a></div><div><h4>Связаться с заводом</h4><a class="bigphone" href="tel:+375296520045">+375 (29) 652-00-45</a><a href="mailto:info@satpricep.by">info@satpricep.by</a><p>Бобруйск, ул. К. Либкнехта, 6<br>Пн–пт, 08:00–17:00</p></div></div><div class="container footer-base"><span>© 2026 Концепция SAT Selection</span><span>Без заявок, сбора персональных данных и неподтверждённых цен</span></div></footer>
+ <script>
+const SAT_DATA = {
+  "products": [
+    {
+      "id": "sat500-4",
+      "name": "SAT500 · 4 оси",
+      "full": "Полуприцеп самосвальный алюминиевый SAT500 (4-осный)",
+      "type": "Самосвальные",
+      "sector": "Сельское хозяйство",
+      "tag": "Зерно и сыпучие грузы",
+      "volume": "от 49 м³",
+      "volumeMax": 55,
+      "capacity": "не более 44 т",
+      "capacityMax": 44,
+      "axles": "4",
+      "dimensions": "11 650 × 2 550 мм",
+      "emptyMass": "от 7,9 т",
+      "detail": "Алюминиевый самосвальный полуприцеп. Задняя разгрузка, пневматическая подвеска. Параметры зависят от исполнения.",
+      "uses": [
+        "grain",
+        "bulk",
+        "pallet"
+      ],
+      "body": "tipper",
+      "featured": true,
+      "source": "https://www.satpricep.by/catalog/polupritsepy/polupritsepy-zernovozy/polupritsep-samosvalnyy-alyuminievyy-sat500/"
+    },
+    {
+      "id": "sat545",
+      "name": "SAT545",
+      "full": "Полуприцеп самосвальный алюминиевый SAT545",
+      "type": "Самосвальные",
+      "sector": "Строительство",
+      "tag": "Инертные и сыпучие грузы",
+      "volume": "45 м³",
+      "volumeMax": 45,
+      "capacity": "48,3 т",
+      "capacityMax": 48.3,
+      "axles": "4",
+      "dimensions": "11 560 × 2 550 мм",
+      "emptyMass": "8,9 т ±3%",
+      "detail": "Алюминиевый полуприцеп для инертных и сыпучих грузов. Задняя разгрузка, комбинированный борт.",
+      "uses": [
+        "bulk",
+        "grain"
+      ],
+      "body": "tipper",
+      "featured": true,
+      "source": "https://www.satpricep.by/catalog/polupritsepy/polupritsepy-samosvalnye/polupritsep-samosvalnyy-alyuminievyy-sat545/"
+    },
+    {
+      "id": "sat150",
+      "name": "SAT150 · 3 оси",
+      "full": "Полуприцеп с подвижным полом SAT150 (3-осный)",
+      "type": "Подвижный пол",
+      "sector": "Переработка",
+      "tag": "Щепа, торф, отходы",
+      "volume": "90–105 м³",
+      "volumeMax": 105,
+      "capacity": "до 37 т",
+      "capacityMax": 37,
+      "axles": "3",
+      "dimensions": "ширина 2 550 мм",
+      "emptyMass": "7–8,7 т",
+      "detail": "Горизонтальная разгрузка без подъёма кузова. Подвижный пол, варианты комплектации по запросу.",
+      "uses": [
+        "wood",
+        "bulk",
+        "pallet"
+      ],
+      "body": "walking",
+      "featured": true,
+      "source": "https://www.satpricep.by/catalog/polupritsepy/s-podvizhnyim-polom/polupritsep-s-podvizhnym-polom-sat150/"
+    },
+    {
+      "id": "sat118",
+      "name": "SAT118 · зерновоз",
+      "full": "Полуприцеп самосвальный SAT118 (зерновоз)",
+      "type": "Зерновозы",
+      "sector": "Сельское хозяйство",
+      "tag": "Зерно и сельхозпродукция",
+      "volume": "40 / 45 / 50 / 55 м³",
+      "volumeMax": 55,
+      "capacity": "30 / 35 / 40 / 55 т*",
+      "capacityMax": null,
+      "axles": "3",
+      "dimensions": "11 700 × 2 500 мм",
+      "emptyMass": "8,8 т",
+      "detail": "Стальной зерновоз, задняя разгрузка. *Варианты объёма и грузоподъёмности относятся к различным комплектациям; сочетание уточняется у завода.",
+      "uses": [
+        "grain",
+        "bulk"
+      ],
+      "body": "grain",
+      "featured": true,
+      "source": "https://www.satpricep.by/catalog/polupritsepy/polupritsepy-zernovozy/polupritsep-samosvalnyy-sat118-zernovoz/"
+    },
+    {
+      "id": "sat510",
+      "name": "SAT510",
+      "full": "Полуприцеп самосвальный алюминиевый SAT510",
+      "type": "Зерновозы",
+      "sector": "Сельское хозяйство",
+      "tag": "Боковая и задняя разгрузка",
+      "volume": "от 49 м³",
+      "volumeMax": null,
+      "capacity": "не более 32,5 т",
+      "capacityMax": 32.5,
+      "axles": "4",
+      "dimensions": "11 650 × 2 550 мм",
+      "emptyMass": "от 7,5 т",
+      "detail": "Алюминиевый зерновоз с боковой и задней разгрузкой. Характеристики подлежат проверке в выбранной комплектации.",
+      "uses": [
+        "grain",
+        "bulk"
+      ],
+      "body": "grain",
+      "featured": false,
+      "source": "https://www.satpricep.by/catalog/polupritsepy/polupritsepy-zernovozy/polupritsep-samosvalnyy-alyuminievyy-s-bokovoy-i-zadney-razgruzkoy-sat510/"
+    },
+    {
+      "id": "sat515",
+      "name": "SAT515",
+      "full": "Полуприцеп алюминиевый бортовой SAT515",
+      "type": "Зерновозы",
+      "sector": "Сельское хозяйство",
+      "tag": "Бортовой полуприцеп",
+      "volume": "60 м³",
+      "volumeMax": 60,
+      "capacity": "требует уточнения",
+      "capacityMax": null,
+      "axles": "—",
+      "dimensions": "см. первоисточник",
+      "emptyMass": "от 8,4 т",
+      "detail": "Алюминиевый бортовой полуприцеп. Вариант боковой разгрузки; параметры и исполнение необходимо согласовать.",
+      "uses": [
+        "grain",
+        "pallet"
+      ],
+      "body": "flat",
+      "featured": false,
+      "source": "https://www.satpricep.by/catalog/polupritsepy/polupritsepy-zernovozy/polupritsep-alyuminievyy-bortovoy-sat515/"
+    }
+  ],
+  "directions": [
+    {
+      "title": "Низкорамные",
+      "icon": "↘",
+      "text": "Для перевозки дорожной, строительной и другой техники. Подбор размеров и допустимой массы с инженером.",
+      "url": "https://www.satpricep.by/catalog/polupritsepy/nizkoramnye/"
+    },
+    {
+      "title": "Для скота и птицы",
+      "icon": "♧",
+      "text": "Специализированная техника для животноводства; перечень исполнений на официальном сайте.",
+      "url": "https://www.satpricep.by/catalog/polupritsepy/dlya-skota-i-pticy/"
+    },
+    {
+      "title": "Панелевозы",
+      "icon": "▱",
+      "text": "Решения для перевозки строительных панелей и плит.",
+      "url": "https://www.satpricep.by/catalog/polupritsepy/panelevosy/"
+    },
+    {
+      "title": "Прицепы",
+      "icon": "▰",
+      "text": "Самосвальные, низкорамные и сельскохозяйственные прицепы.",
+      "url": "https://www.satpricep.by/catalog/pricepy/"
+    }
+  ],
+  "meta": {
+    "company": "ООО «Спецавтотехника»",
+    "address": "213826, Республика Беларусь, Могилёвская область, г. Бобруйск, ул. К. Либкнехта, 6",
+    "phone": "+375 (29) 652-00-45",
+    "phone2": "+375 (225) 72-01-03",
+    "russia": "+7 (951) 710-710-0",
+    "email": "info@satpricep.by",
+    "unp": "700091858",
+    "hours": "Пн–пт, 08:00–17:00",
+    "original": "https://www.satpricep.by/",
+    "catalog": "https://www.satpricep.by/catalog/",
+    "service": "https://www.satpricep.by/remont-i-obsluzhivanie/remont-i-obsluzhivanie-pricepov-spectekhniki/",
+    "guarantee": "https://www.satpricep.by/remont-i-obsluzhivanie/garantiynoe-obsluzhivanie/",
+    "leasing": "https://www.satpricep.by/finansirovanie/lizing-v-belarusi/",
+    "factory": "https://www.satpricep.by/o-zavode/about/",
+    "contacts": "https://www.satpricep.by/kontakty/"
+  }
+};
+
+</script>
+<script>
+'use strict';
+const { products, directions, meta } = SAT_DATA;
+const app=document.getElementById('app');
+const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const external=(href,text)=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="source">${esc(text)} ↗</a>`;
+const over=(text)=>`<span class="overline">${esc(text)}</span>`;
+const cargoes=[['grain','Зерно','▧','Пшеница, кукуруза, рапс'],['bulk','Сыпучие грузы','◈','Песок, щебень, инертные'],['wood','Щепа и биомасса','♧','Щепа, торф, лёгкие отходы'],['pallet','Тарные грузы','▥','Короба, паллеты, тара'],['machinery','Спецтехника','▱','Экскаваторы и машины'],['livestock','Животные','♧','Скот и птица']];
+const cargoName=id=>cargoes.find(c=>c[0]===id)?.[1]||'—';
+const params={cargo:'grain',mass:'',volume:'',unload:'any',route:'any'};
+let step=1, catalogSearch='';
+function vehicle(kind='tipper'){
+ const walking=kind==='walking',flat=kind==='flat',grain=kind==='grain';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" role="img" aria-label="Схематичная иллюстрация полуприцепа"><ellipse cx="238" cy="159" rx="199" ry="13" fill="#555" opacity=".1"/><path d="M52 119 H409 L436 137 H453 V149 H52 Z" fill="#31372f"/><path d="M${flat?80:63} ${walking?57:flat?110:74} H410 L403 131 H${flat?82:78} Z" fill="${flat?'#ffd21d':walking?'#e1e3df':grain?'#f5c728':'#fecd22'}" stroke="#292f29" stroke-width="3"/><path d="M92 ${walking?65:flat?112:81} H395" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M105 118 V130 M180 117 V130 M255 117 V130" stroke="#494c46" stroke-width="5"/><g fill="#222923">${[305,353,401].map(x=>`<circle cx="${x}" cy="151" r="24"/>`).join('')}</g><g fill="#bbbeb4">${[305,353,401].map(x=>`<circle cx="${x}" cy="151" r="11"/>`).join('')}</g><path d="M14 125 L73 125 L80 142 H12 Z" fill="#383f37"/><path d="M15 120 H77" stroke="#e9b800" stroke-width="5"/><text x="115" y="${walking?91:flat?103:100}" font-size="25" font-family="Arial" font-weight="900" fill="#252923" opacity=".8">САТ</text></svg>`;
+}
+function head(title,tag,desc){return `<section class="page-head"><div class="container">${over(tag)}<h1>${esc(title)}</h1><p>${esc(desc)}</p></div></section>`;}
+function callout(title='Нужно уточнить комплектацию?'){return `<section class="section" style="padding-top:0"><div class="container"><div class="callout"><div><h2>${esc(title)}</h2><p>Все окончательные параметры, допустимые нагрузки и условия эксплуатации необходимо согласовать с заводом.</p></div><a class="btn btn-dark" href="#/contacts">Контакты завода ↗</a></div></div></section>`;}
+function modelCard(p){return `<article class="model-card"><div class="model-graphic">${vehicle(p.body)}</div><div class="model-details"><small>${esc(p.type)} · ${esc(p.sector)}</small><h3>${esc(p.name)}</h3><p>${esc(p.tag)}</p><div class="model-specs"><div><label>Объём</label><b>${esc(p.volume)}</b></div><div><label>Грузоподъёмность</label><b>${esc(p.capacity)}</b></div><div><label>Оси</label><b>${esc(p.axles)}</b></div></div><a class="source text-link" href="#/model/${esc(p.id)}">Посмотреть модель ↗</a></div></article>`;}
+function home(){return `<section class="intro"><div class="container"><div class="intro-copy"><div class="eyebrow">Спецавтотехника · Беларусь</div><h1>Сначала<br><em>задача.</em><br>Потом прицеп.</h1><p>Подбор техники начинается с груза. Укажите, что перевозите, массу и объём — получите предварительные варианты с понятным объяснением.</p><div class="intro-actions"><a class="btn btn-dark" href="#/selection">Подобрать технику <span>↗</span></a><a href="#/catalog" class="intro-small">Смотреть каталог ↗</a></div></div><div class="intro-board"><div class="board"><span class="board-icon">ЗАДАЧА № 001 / В ПУТИ</span><div class="board-diagram">${vehicle('grain')}</div><div class="board-footer"><span>МАССА / ОБЪЁМ</span><span>ВЫБОР САТ →</span></div></div><div class="board-plate">ПОДБОР ПО ГРУЗУ<strong>3 ШАГА</strong></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div>${over('01 / Сценарий подбора')}<h2>Три шага до решения.</h2></div><p class="sub">Без регистрации и звонка. Алгоритм объясняет ограничения данных, а не обещает техническую совместимость.</p></div><div class="process"><div class="process-card"><strong>01</strong><h3>Что везём?</h3><p>Зерно, инертные материалы, щепу, тарные грузы или технику.</p></div><div class="process-card"><strong>02</strong><h3>Сколько везём?</h3><p>Масса и объём — укажите известные параметры, остальные можно пропустить.</p></div><div class="process-card"><strong>03</strong><h3>Как разгружаем?</h3><p>Выберите предпочтения и получите предварительные направления выбора.</p></div></div><div style="margin-top:30px"><a class="btn btn-yellow" href="#/selection">Начать подбор ↗</a></div></div></section>
+<section class="section off"><div class="container"><div class="section-head"><div>${over('02 / Техника САТ')}<h2>Примеры моделей.</h2></div><a class="source" href="#/catalog">Весь демонстрационный каталог ↗</a></div><div class="quick-browse">${products.slice(0,3).map(p=>`<div class="browse-card"><small>${esc(p.type)}</small><div class="browse-art">${vehicle(p.body)}</div><h3>${esc(p.name)}</h3><p>${esc(p.volume)} · ${esc(p.capacity)}</p><a href="#/model/${esc(p.id)}">Характеристики ↗</a></div>`).join('')}</div></div></section>
+<section class="section method"><div class="container method-grid"><div>${over('03 / Принцип работы')}<h2>Не просто «подходит».<br>Мы объясняем почему.</h2><p class="sub">Подбор создан на основе опубликованных характеристик. Отсутствие данных не заменяется предположениями.</p><a class="btn btn-yellow" href="#/selection">Попробовать ↗</a></div><div class="method-points"><div class="method-point"><span>01</span><div><h3>Разделяем массу и объём</h3><p>Не считаем плотность груза без ваших данных.</p></div></div><div class="method-point"><span>02</span><div><h3>Учитываем разные исполнения</h3><p>Параметры SAT118 не объединяются в придуманную комплектацию.</p></div></div><div class="method-point"><span>03</span><div><h3>Показываем первоисточник</h3><p>У каждой модели есть прямая ссылка на официальную заводскую карточку.</p></div></div></div></div></section>${callout('Техника должна подходить вашей работе.')}`;}
+function wizard(){const labels=['Тип груза','Параметры','Условия'];let inner='';
+ if(step===1){inner=`<h2>Что планируете перевозить?</h2><p class="sub">Выберите категорию. Для некоторых задач, например спецтехники, потребуется отдельный подбор из профильного раздела.</p><div class="cargo-grid">${cargoes.map(([id,n,icon,desc])=>`<button class="cargo-choice ${params.cargo===id?'selected':''}" data-cargo="${esc(id)}" type="button" aria-pressed="${params.cargo===id}"><span class="cargo-icon">${icon}</span><b>${esc(n)}</b><small>${esc(desc)}</small></button>`).join('')}</div>`}
+ else if(step===2){inner=`<h2>Какой объём и масса груза?</h2><p class="sub">Заполните только известные параметры. Объём и массу указывайте отдельно: сайт не подставляет примерную плотность.</p><div class="form-pair"><div class="form-field"><label for="massInput">Масса груза, т</label><input id="massInput" name="mass" inputmode="decimal" placeholder="Например, 30" value="${esc(params.mass)}" autocomplete="off"><small>Оставьте пустым, если масса неизвестна</small></div><div class="form-field"><label for="volumeInput">Объём груза, м³</label><input id="volumeInput" name="volume" inputmode="decimal" placeholder="Например, 40" value="${esc(params.volume)}" autocomplete="off"><small>Необязательно, допускается запятая</small></div></div><div class="info-tile" style="padding:20px"><strong>Важно</strong><p style="margin:8px 0 0">Для подтверждения рейса дополнительно понадобятся данные тягача, разрешённая масса автопоезда, осевые нагрузки, крепление и дорожные ограничения.</p></div>`}
+ else {inner=`<h2>Как предполагается разгружать?</h2><p class="sub">Укажите предпочтительный способ. Это фильтр по типу конструкции, но не полноценная инженерная проверка.</p><div class="form-pair"><div class="form-field"><label for="unloadInput">Способ разгрузки</label><select id="unloadInput"><option value="any" ${params.unload==='any'?'selected':''}>Без предпочтений</option><option value="tipper" ${params.unload==='tipper'?'selected':''}>Самосвальная / подъём кузова</option><option value="horizontal" ${params.unload==='horizontal'?'selected':''}>Горизонтальная / подвижный пол</option><option value="side" ${params.unload==='side'?'selected':''}>Боковая разгрузка</option></select><small>Проверяется по описанию опубликованных конструкций</small></div><div class="form-field"><label for="routeInput">Условия маршрута</label><select id="routeInput"><option value="any" ${params.route==='any'?'selected':''}>Не указаны</option><option value="regional" ${params.route==='regional'?'selected':''}>Региональные перевозки</option><option value="farm" ${params.route==='farm'?'selected':''}>Поля и площадки</option><option value="mixed" ${params.route==='mixed'?'selected':''}>Смешанный маршрут</option></select><small>Маршрут фиксируем как вводные — проходимость не рассчитываем</small></div></div><div class="info-tile" style="padding:20px"><strong>Инженерная проверка остаётся обязательной</strong><p style="margin:8px 0 0">Результаты не заменяют паспорт, расчёт допустимой массы, проверку тягача и требований дорожного движения.</p></div>`}
+ return `${head('Подобрать технику','Подбор / 3 шага','Небольшой помощник для предварительного сравнения вариантов на основе открытых характеристик САТ.')}<section class="section"><div class="container wizard-grid"><aside class="wizard-sidebar"><div><small style="letter-spacing:.11em;color:#eac900;font-weight:900">ВАША ЗАДАЧА</small><h3 style="font-size:22px;margin:9px 0 0">${esc(cargoName(params.cargo))}</h3></div><div class="step-list">${labels.map((n,i)=>`<div class="step-item ${i+1===step?'is-active':i+1<step?'is-done':''}"><span class="step-index">${i+1<step?'✓':i+1}</span><span>${n}</span></div>`).join('')}</div><div class="sidebar-note" style="font-size:12px;margin-top:45px;color:#c2c7be">Все введённые данные остаются в вашем браузере.</div></aside><div class="wizard-main"><div class="wizard-progress"><span style="width:${100*step/3}%"></span></div>${inner}<div id="wizardError" role="alert"></div><div class="wizard-controls">${step>1?`<button type="button" id="prevStep" class="btn btn-outline">← Назад</button>`:`<a class="btn btn-white" href="#/catalog">Каталог без подбора ↗</a>`}<button type="button" id="nextStep" class="btn btn-yellow">${step===3?'Показать варианты':'Продолжить'} →</button></div></div></div></section>`;
+}
+function parsePositive(str){if(String(str).trim()==='')return null;const normalized=String(str).trim().replace(',','.'); if(!/^\d+(?:\.\d+)?$/.test(normalized))return NaN;const n=Number(normalized);return Number.isFinite(n)&&n>0?n:NaN;}
+function checkProduct(p){const reasons=[], blockers=[], mass=parsePositive(params.mass), volume=parsePositive(params.volume);let score=0;
+ if(!p.uses.includes(params.cargo)){blockers.push(`Назначение «${cargoName(params.cargo)}» не подтверждено для данной модели.`)} else{score++;reasons.push('Категория груза соответствует опубликованному назначению.')}
+ if(mass!==null){if(p.id==='sat118'){if(mass>55)blockers.push('Требуемая масса выше максимального из опубликованных вариантов (55 т).');else reasons.push('По массе возможны варианты; их сочетание с объёмом необходимо согласовать.')}else if(p.capacityMax==null){reasons.push('Опубликованной подтверждённой грузоподъёмности для проверки не хватает.')}else if(mass>p.capacityMax){blockers.push(`Масса ${mass} т больше опубликованного предела ${p.capacityMax} т.`)}else{score++;reasons.push(`Масса ${mass} т не превышает опубликованный предел ${p.capacityMax} т; исполнение уточняется.`)}}
+ if(volume!==null){if(p.volumeMax==null){reasons.push(`Опубликован объём «${p.volume}»; достаточность ${volume} м³ требует проверки исполнения.`)}else if(volume>p.volumeMax){blockers.push(`Объём ${volume} м³ больше подтверждённого верхнего значения ${p.volumeMax} м³.`)}else{score++;reasons.push(`Объём ${volume} м³ лежит в пределах опубликованных вариантов; конкретную комплектацию нужно проверить.`)}}
+ if(params.unload==='horizontal'&&p.body!=='walking'){blockers.push('Для выбранной модели не подтверждён подвижный пол / горизонтальная разгрузка.')}else if(params.unload==='tipper'&&p.body!=='tipper'&&p.body!=='grain'){blockers.push('Самосвальная схема разгрузки не подтверждена.')}else if(params.unload==='side'&&!['sat510','sat515'].includes(p.id)){blockers.push('Боковая разгрузка не подтверждена для этой модели.')}else if(params.unload!=='any'){score++;reasons.push('Способ разгрузки соответствует опубликованному описанию.')}
+ if(params.route!=='any')reasons.push('Условия маршрута учтены как вводные; проходимость и дорожные ограничения не рассчитаны.');
+ if(p.id==='sat118')reasons.push('Значения объёма и грузоподъёмности относятся к вариантам; сочетания не подтверждены.');
+ if(p.id==='sat500-4')reasons.push('Объём «от 49 м³» и предельная грузоподъёмность требуют проверки одной комплектации.');
+ return {p,reasons,blockers,score,excluded:blockers.length>0};
+}
+function results(){const unsupported=['machinery','livestock'].includes(params.cargo);const evaluated=products.map(checkProduct).sort((a,b)=>a.excluded-b.excluded||b.score-a.score);const valid=evaluated.filter(x=>!x.excluded);const label=unsupported?'Для этого груза нужен специализированный раздел':valid.length?'Есть варианты для проверки':'По заданным условиям нет подходящих подтверждённых вариантов';const message=unsupported?'Каталог демоверсии содержит только шесть подробно разобранных моделей. Для спецтехники и животных предлагаем профильные заводские разделы.':valid.length?'Ни одна рекомендация не является заключением о допустимости перевозки. Проверьте конфигурацию и документы у производителя.':'Измените вводные или обратитесь к инженеру завода для нестандартного исполнения.';
+ return `${head('Результат подбора','Ваша задача / Предварительная оценка',`Тип груза: ${cargoName(params.cargo)}. Масса: ${params.mass?params.mass+' т':'не указана'}. Объём: ${params.volume?params.volume+' м³':'не указан'}.`)}<section class="section"><div class="container"><div class="result-summary"><div><span class="overline" style="color:#343b31">ОЦЕНКА ДЛЯ ОБСУЖДЕНИЯ</span><h2>${esc(label)}</h2><p>${esc(message)}</p></div><span class="result-number">${unsupported?'—':valid.length}</span></div><div class="wizard-controls" style="margin:0 0 29px"><a href="#/selection" class="btn btn-white" id="editSelection">← Изменить параметры</a><a href="#/catalog" class="btn btn-outline">Смотреть весь каталог</a></div>${unsupported?`<div class="info-grid">${directions.filter(d=>params.cargo==='machinery'?d.title==='Низкорамные':d.title==='Для скота и птицы').map(d=>`<div class="info-tile"><span>${esc(d.icon)}</span><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>${external(d.url,'Перейти к разделу')}</div>`).join('')}</div>`:''}<div class="result-list">${evaluated.filter(r=>!unsupported||!r.excluded).map(r=>`<article class="result-card ${r.excluded?'suppressed':''}"><div class="result-art">${vehicle(r.p.body)}</div><div><span class="result-status ${r.excluded?'excluded':''}">${r.excluded?'Есть несоответствия':'Нужна проверка исполнения'}</span><h3>${esc(r.p.name)}</h3><div style="font-size:13px;color:#7a7f75">${esc(r.p.volume)} · ${esc(r.p.capacity)}</div><ul class="result-reasons">${[...r.blockers,...r.reasons].map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="result-links"><a href="#/model/${esc(r.p.id)}">Карточка модели ↗</a>${external(r.p.source,'Источник характеристик')}</div></div></article>`).join('')}</div><p class="sub" style="margin-top:25px">Результат не учитывает допустимую массу тягача, осевые нагрузки, фактическую плотность груза, требования дорог и законодательство. Это демонстрационная оценка, а не подбор сертифицированной конфигурации.</p></div></section>${callout()}`;}
+function catalog(){const ps=products.filter(p=>(p.name+' '+p.type+' '+p.tag).toLowerCase().includes(catalogSearch.toLowerCase()));return `${head('Каталог моделей','Техника / Открытые данные','Шесть демонстрационных карточек с ссылками на характеристики заводского сайта. Полный каталог доступен у производителя.')}<section class="section"><div class="container"><div class="section-head"><div><div class="form-field"><label for="catalogSearch">Поиск по модели или назначению</label><input id="catalogSearch" type="search" placeholder="SAT500 или зерновоз" value="${esc(catalogSearch)}"></div></div><a class="btn btn-yellow" href="#/selection">Подобрать под груз ↗</a></div><div class="all-cards" id="catalogCards">${ps.length?ps.map(modelCard).join(''):'По вашему запросу моделей нет.'}</div><div style="margin-top:32px">${external(meta.catalog,'Все модели и категории на сайте САТ')}</div></div></section>`}
+function detail(id){const p=products.find(p=>p.id===id);if(!p)return notFound();const attrs=[['Модель',p.full],['Тип',p.type],['Назначение',p.tag],['Объём',p.volume],['Грузоподъёмность',p.capacity],['Количество осей',p.axles],['Габариты',p.dimensions],['Собственная масса',p.emptyMass]];return `${head(p.name,'Техническая информация / Модель',p.full)}<section class="section"><div class="container model-view"><div class="model-large">${vehicle(p.body)}</div><div class="model-copy">${over(p.type)}<h1>${esc(p.name)}</h1><p>${esc(p.detail)}</p><div class="model-specs"><div><label>Объём</label><b>${esc(p.volume)}</b></div><div><label>Грузоподъёмность</label><b>${esc(p.capacity)}</b></div><div><label>Оси</label><b>${esc(p.axles)}</b></div></div>${external(p.source,'Проверить у производителя')}<div style="margin-top:20px"><a class="btn btn-yellow" href="#/selection">Подбор для моего груза ↗</a></div></div></div></section><section class="section off"><div class="container">${over('Характеристики по первоисточнику')}<h2>Паспортные данные.</h2><div class="info-grid">${attrs.map(([l,v])=>`<div class="info-tile"><small>${esc(l)}</small><h3>${esc(v)}</h3></div>`).join('')}</div><p class="sub" style="margin-top:22px">Информация относится к публично описанным вариантам и не заменяет документ конкретного исполнения.</p></div></section>${callout()}`;}
+function standard(title,tag,desc,body){return `${head(title,tag,desc)}<section class="section"><div class="container">${body}</div></section>${callout()}`;}
+function factory(){return standard('Завод «Спецавтотехника»','Производство / Бобруйск','Белорусское предприятие по производству прицепной техники с производственными традициями более 80 лет.',`${over('САТ / Техника с опытом')}<h2>Бобруйск. Производство.<br>Работа в реальных условиях.</h2><p class="long-copy">Производитель предлагает прицепы и полуприцепы для сельского хозяйства, строительства, перевозки инертных грузов и промышленности. Конкретную комплектацию можно согласовать с производителем.</p><div class="info-grid"><div class="info-tile"><span>80+</span><h3>Лет истории</h3><p>Показатель, размещённый на официальном сайте завода.</p></div><div class="info-tile"><span>54</span><h3>Модели в линейке</h3><p>Каталог производителя шире шести демонстрационных карточек.</p></div><div class="info-tile"><span>BY</span><h3>Производство в Беларуси</h3><p>Город Бобруйск, Могилёвская область.</p></div></div><p style="margin-top:25px">${external(meta.factory,'О предприятии на satpricep.by')}</p>`);}
+function service(){return standard('Сервис и гарантия','Поддержка / Оригинальные разделы','Сопровождение заводской техники, ремонт, запасные части и гарантийные обращения.',`<div class="info-grid"><div class="info-tile"><span>01</span><h3>Ремонт и обслуживание</h3><p>Оригинальный раздел сервисных услуг для прицепов и спецтехники.</p>${external(meta.service,'Услуги завода')}</div><div class="info-tile"><span>02</span><h3>Гарантийное обслуживание</h3><p>Срок и объём гарантийных обязательств подтверждаются документами конкретного изделия.</p>${external(meta.guarantee,'Гарантийный раздел')}</div><div class="info-tile"><span>03</span><h3>Запасные части</h3><p>Наличие, совместимость и заказ запасных частей уточняйте у производителя.</p>${external('https://www.satpricep.by/remont-i-obsluzhivanie/zapchasti-dlya-pricepov-sat/','Информация')}</div></div>`);}
+function finance(){return standard('Лизинг и финансирование','Приобретение / Партнёрские условия','Информация о доступных путях финансирования прицепной техники для бизнеса.',`<div class="info-grid"><div class="info-tile"><span>BY</span><h3>Лизинг в Беларуси</h3><p>Актуальные программы, партнёры, порядок обращения и условия проверяются у компании.</p>${external(meta.leasing,'Лизинг в Беларуси')}</div><div class="info-tile"><span>RU</span><h3>Лизинг в России</h3><p>Региональные финансовые инструменты по актуальным предложениям партнёров.</p>${external('https://www.satpricep.by/finansirovanie/lizing-v-rossii/','Лизинг в России')}</div><div class="info-tile"><span>₽</span><h3>Стоимость по запросу</h3><p>На демосайте не используются придуманные цены, проценты и гарантии одобрения.</p><a class="source" href="#/contacts">Контакты отдела продаж ↗</a></div></div>`);}
+function contacts(){return standard('Связаться с заводом','Контакты / САТ','Официальные контактные данные производителя; на демосайте нет форм и автоматической отправки заявок.',`<div class="contact-cols"><div class="contact-data">${over('Отдел продаж / Беларусь')}<a href="tel:+375296520045">${esc(meta.phone)}</a><a href="tel:+375225720103">${esc(meta.phone2)}</a><a href="mailto:${esc(meta.email)}">${esc(meta.email)}</a><p style="margin:17px 0 0;color:#7a7f75">${esc(meta.hours)}</p><hr style="border:0;border-top:1px solid #dfe1da;margin:25px 0"><h3>Юридический адрес</h3><p>${esc(meta.address)}</p><small>УНП ${esc(meta.unp)}</small><p>${external(meta.contacts,'Контакты на сайте САТ')}</p></div><div class="contact-card"><span class="overline">САТ · БОБРУЙСК</span><h3>Ближе к реальной задаче.</h3><p>При обращении укажите груз, предполагаемую массу и условия разгрузки — так проще согласовать подходящее исполнение.</p><a class="btn btn-dark" href="mailto:${esc(meta.email)}">Написать на завод ↗</a></div></div>`);}
+function notFound(){return `${head('Страница не найдена','Ошибка навигации','Указанного раздела нет в этой демонстрационной версии.')}<section class="section"><div class="container"><a href="#/" class="btn btn-yellow">На главную ↗</a></div></section>`}
+function draw(){const path=(location.hash||'#/').replace(/^#\/?/,'').split('/').filter(Boolean);let html;if(!path.length)html=home();else if(path[0]==='selection')html=wizard();else if(path[0]==='results')html=results();else if(path[0]==='catalog')html=catalog();else if(path[0]==='model')html=detail(path[1]);else if(path[0]==='factory')html=factory();else if(path[0]==='service')html=service();else if(path[0]==='finance')html=finance();else if(path[0]==='contacts')html=contacts();else html=notFound();app.innerHTML=html;document.title=(path.length?path[0].toUpperCase()+' — ':'')+'САТ | Подбор техники';document.querySelectorAll('.menu-desktop a').forEach(el=>el.classList.toggle('active',el.getAttribute('href')===location.hash));window.scrollTo({top:0,behavior:'instant'});}
+app.addEventListener('click',e=>{const target=e.target.closest('button,a');if(!target)return;const cargo=target.closest('[data-cargo]');if(cargo){params.cargo=cargo.dataset.cargo;draw();return;}if(target.id==='prevStep'){step=Math.max(1,step-1);draw();return;}if(target.id==='nextStep'){if(step===2){params.mass=document.getElementById('massInput').value.trim();params.volume=document.getElementById('volumeInput').value.trim();const mass=parsePositive(params.mass),vol=parsePositive(params.volume);if(Number.isNaN(mass)||Number.isNaN(vol)){document.getElementById('wizardError').innerHTML='<p class="wizard-error">Укажите положительные числа (например, 30 или 30,5), либо оставьте поля пустыми.</p>';return;}}if(step===3){params.unload=document.getElementById('unloadInput').value;params.route=document.getElementById('routeInput').value;step=1;location.hash='#/results';return;}step++;draw();return;}if(target.id==='editSelection'){step=1;}});
+app.addEventListener('input',e=>{if(e.target.id==='catalogSearch'){catalogSearch=e.target.value;const ps=products.filter(p=>(p.name+' '+p.type+' '+p.tag).toLowerCase().includes(catalogSearch.toLowerCase()));document.getElementById('catalogCards').innerHTML=ps.length?ps.map(modelCard).join(''):'По вашему запросу моделей нет.'}});
+document.getElementById('hamb').addEventListener('click',()=>{const el=document.getElementById('menuMobile');el.hidden=!el.hidden;document.getElementById('hamb').setAttribute('aria-expanded',String(!el.hidden))});document.getElementById('menuMobile').addEventListener('click',e=>{if(e.target.closest('a')){document.getElementById('menuMobile').hidden=true;document.getElementById('hamb').setAttribute('aria-expanded','false')}});
+window.addEventListener('hashchange',draw);draw();
+
+</script>
+</body></html>
