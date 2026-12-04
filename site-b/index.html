@@ -283,7 +283,7 @@ const SAT_DATA = {
       "sector": "Сельское хозяйство",
       "tag": "Зерно и сыпучие грузы",
       "volume": "от 49 м³",
-      "volumeMax": 55,
+      "volumeMax": null,
       "capacity": "не более 44 т",
       "capacityMax": 44,
       "axles": "4",
@@ -308,8 +308,8 @@ const SAT_DATA = {
       "tag": "Инертные и сыпучие грузы",
       "volume": "45 м³",
       "volumeMax": 45,
-      "capacity": "48,3 т",
-      "capacityMax": 48.3,
+      "capacity": "уточнить у завода",
+      "capacityMax": null,
       "axles": "4",
       "dimensions": "11 560 × 2 550 мм",
       "emptyMass": "8,9 т ±3%",
@@ -494,7 +494,7 @@ function parsePositive(str){if(String(str).trim()==='')return null;const normali
 function checkProduct(p){const reasons=[], blockers=[], mass=parsePositive(params.mass), volume=parsePositive(params.volume);let score=0;
  if(!p.uses.includes(params.cargo)){blockers.push(`Назначение «${cargoName(params.cargo)}» не подтверждено для данной модели.`)} else{score++;reasons.push('Категория груза соответствует опубликованному назначению.')}
  if(mass!==null){if(p.id==='sat118'){if(mass>55)blockers.push('Требуемая масса выше максимального из опубликованных вариантов (55 т).');else reasons.push('По массе возможны варианты; их сочетание с объёмом необходимо согласовать.')}else if(p.capacityMax==null){reasons.push('Опубликованной подтверждённой грузоподъёмности для проверки не хватает.')}else if(mass>p.capacityMax){blockers.push(`Масса ${mass} т больше опубликованного предела ${p.capacityMax} т.`)}else{score++;reasons.push(`Масса ${mass} т не превышает опубликованный предел ${p.capacityMax} т; исполнение уточняется.`)}}
- if(volume!==null){if(p.volumeMax==null){reasons.push(`Опубликован объём «${p.volume}»; достаточность ${volume} м³ требует проверки исполнения.`)}else if(volume>p.volumeMax){blockers.push(`Объём ${volume} м³ больше подтверждённого верхнего значения ${p.volumeMax} м³.`)}else{score++;reasons.push(`Объём ${volume} м³ лежит в пределах опубликованных вариантов; конкретную комплектацию нужно проверить.`)}}
+ if(volume!==null){if(p.volumeMax==null){const minVolume=/от\s*([0-9]+)/.exec(p.volume);if(minVolume && volume<=Number(minVolume[1])){score++;reasons.push(`Запрошенный объём ${volume} м³ не превышает опубликованный минимум ${minVolume[1]} м³; конфигурацию уточняйте.`)}else reasons.push(`Опубликован объём «${p.volume}»; достаточность ${volume} м³ требует проверки исполнения.`)}else if(volume>p.volumeMax){blockers.push(`Объём ${volume} м³ больше подтверждённого верхнего значения ${p.volumeMax} м³.`)}else{score++;reasons.push(`Объём ${volume} м³ лежит в пределах опубликованных вариантов; конкретную комплектацию нужно проверить.`)}}
  if(params.unload==='horizontal'&&p.body!=='walking'){blockers.push('Для выбранной модели не подтверждён подвижный пол / горизонтальная разгрузка.')}else if(params.unload==='tipper'&&p.body!=='tipper'&&p.body!=='grain'){blockers.push('Самосвальная схема разгрузки не подтверждена.')}else if(params.unload==='side'&&!['sat510','sat515'].includes(p.id)){blockers.push('Боковая разгрузка не подтверждена для этой модели.')}else if(params.unload!=='any'){score++;reasons.push('Способ разгрузки соответствует опубликованному описанию.')}
  if(params.route!=='any')reasons.push('Условия маршрута учтены как вводные; проходимость и дорожные ограничения не рассчитаны.');
  if(p.id==='sat118')reasons.push('Значения объёма и грузоподъёмности относятся к вариантам; сочетания не подтверждены.');
