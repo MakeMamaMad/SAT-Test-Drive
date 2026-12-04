@@ -1,0 +1,1 @@
+window.FACTORY_MEDIA = {};
